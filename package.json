@@ -12,11 +12,18 @@
     "dev:mobile": "npm run start:fresh --workspace=mobile",
     "build:web": "npm run build --workspace=web",
     "vercel-build": "convex deploy --cmd \"npm run build --workspace=web\" --cmd-url-env-var-name NEXT_PUBLIC_CONVEX_URL",
-    "seed": "convex run seed:seedDatabase"
+    "seed": "convex run seed:seedDatabase",
+    "typecheck": "tsc -p convex && tsc -p web && tsc -p mobile",
+    "test": "vitest run",
+    "verify": "node scripts/verify.mjs"
   },
   "devDependencies": {
+    "@edge-runtime/vm": "^5.0.0",
     "convex": "^1.26.2",
-    "typescript": "^5.7.3"
+    "convex-test": "^0.0.54",
+    "playwright-core": "^1.57.0",
+    "typescript": "^5.7.3",
+    "vitest": "^5.1.2"
   },
   "dependencies": {
     "install": "^0.13.0",
