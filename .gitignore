@@ -10,4 +10,3 @@ dist/
 .turbo/
 .vercel/
 *.tsbuildinfo
-convex/_generated/
